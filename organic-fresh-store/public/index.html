@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organic Fresh - 100% Pure, Farm-Fresh Organic Vegetables</title>
+  <meta name="description" content="Shop fresh, pesticide-free organic vegetables harvested daily and delivered straight to your kitchen doorstep. Order online or via WhatsApp.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥬</text></svg>">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-left">
+        <span class="top-bar-item">🌿 100% Certified Organic & Pesticide-Free Produce</span>
+        <span class="top-bar-item">🚚 FREE Delivery on orders above <span class="free-threshold-text">₹499</span></span>
+      </div>
+      <div class="top-bar-right">
+        <span class="top-bar-item">📞 Hotline: <a href="tel:+919876543210">+91 98765 43210</a></span>
+        <span class="top-bar-item">💬 WhatsApp Orders: <a href="https://wa.me/919876543210" target="_blank">Chat Now</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="brand-logo">
+          <div class="logo-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+          </div>
+          <div class="brand-text">Organic <span>Fresh</span></div>
+        </a>
+
+        <nav class="nav-menu" id="navMenu">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="products.html" class="nav-link">Vegetables</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="cart-btn trigger-cart-drawer" aria-label="Shopping Cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span>Cart</span>
+            <span class="cart-badge" style="display: none;">0</span>
+          </button>
+
+          <a href="admin.html" class="admin-link-btn" title="Business Admin Panel">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Admin</span>
+          </a>
+
+          <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <div class="cart-drawer-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span>Your Shopping Cart</span>
+      </div>
+      <button class="btn-close-drawer" id="closeCartDrawerBtn" aria-label="Close cart">✕</button>
+    </div>
+
+    <!-- Free Delivery Progress -->
+    <div class="free-shipping-progress">
+      <div class="shipping-text" id="drawerShippingText">Calculating free delivery...</div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="drawerFreeShippingBar" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div class="cart-items-container" id="cartDrawerItems"></div>
+
+    <!-- Cart Footer & Checkout Action -->
+    <div class="cart-drawer-footer" id="cartDrawerFooter" style="display: none;">
+      <div class="cart-summary-line">
+        <span>Subtotal:</span>
+        <strong id="drawerSubtotal">₹0.00</strong>
+      </div>
+      <div class="cart-summary-line">
+        <span>Estimated Delivery:</span>
+        <strong id="drawerDeliveryFee">₹0.00</strong>
+      </div>
+      <div class="cart-summary-total">
+        <span>Total Amount:</span>
+        <strong id="drawerTotal" style="color: var(--primary-dark);">₹0.00</strong>
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-top: 18px;">
+        <a href="cart.html" class="btn btn-secondary btn-block" style="padding: 12px;">View Cart</a>
+        <a href="checkout.html" class="btn btn-primary btn-block" style="padding: 12px;">Checkout ➔</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span>🌱</span> Farm-to-Table Freshness Guaranteed
+          </div>
+          <h1 class="hero-title">
+            Fresh Organic Vegetables <br>
+            <span class="highlight">Delivered to Your Door</span>
+          </h1>
+          <p class="hero-subtitle">
+            Taste nature’s purest harvest! Handpicked 100% chemical-free organic vegetables sourced directly from local eco-farms and delivered fresh to your doorstep within hours.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="products.html" class="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+              Shop Fresh Vegetables
+            </a>
+            <a href="https://wa.me/919876543210?text=Hi%2C%20I%20would%20like%20to%20order%20fresh%20organic%20vegetables." target="_blank" class="btn btn-whatsapp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+              WhatsApp Quick Order
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-image-wrapper">
+          <div class="hero-image-card">
+            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80" alt="Fresh organic vegetables basket">
+          </div>
+
+          <!-- Floating Badges -->
+          <div class="floating-badge badge-top-left">
+            <div class="badge-icon green">🌿</div>
+            <div class="badge-text">
+              <strong>100% Chemical Free</strong>
+              <span>Grown with organic compost</span>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-bottom-right">
+            <div class="badge-icon orange">⚡</div>
+            <div class="badge-text">
+              <strong>Express Delivery</strong>
+              <span>Within 2 to 4 Hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="benefits-section">
+    <div class="container">
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">🌱</div>
+          <div class="benefit-info">
+            <h4>100% Fresh</h4>
+            <p>Harvested daily at sunrise from certified organic farms.</p>
+          </div>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">🛡️</div>
+          <div class="benefit-info">
+            <h4>Organic Products</h4>
+            <p>Zero harmful pesticides, artificial chemicals, or waxes.</p>
+          </div>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">🚚</div>
+          <div class="benefit-info">
+            <h4>Fast Delivery</h4>
+            <p>Eco-friendly chilled delivery right to your kitchen table.</p>
+          </div>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">⭐</div>
+          <div class="benefit-info">
+            <h4>Quality Guaranteed</h4>
+            <p>100% satisfaction or instant replacement with no questions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Vegetables Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Daily Farm Harvest</span>
+        <h2 class="section-title">Featured Fresh Vegetables</h2>
+        <p class="section-desc">Handpicked daily for crispness, natural vibrant flavors, and complete nutritional vitality.</p>
+      </div>
+
+      <div class="products-grid" id="featuredProductsGrid">
+        <!-- Dynamically injected via products.js -->
+      </div>
+
+      <div style="text-align: center; margin-top: 50px;">
+        <a href="products.html" class="btn btn-secondary">
+          Explore All Vegetables Catalog ➔
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Organic Section -->
+  <section class="section" style="background: #f1f8f4; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-image-wrap">
+          <img src="https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&fit=crop&w=800&q=80" alt="Organic farming harvest">
+        </div>
+        <div>
+          <span class="section-tag">Farm To Table</span>
+          <h2 class="section-title">Grown with Care, Sourced with Integrity</h2>
+          <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 20px; line-height: 1.7;">
+            At <strong>Organic Fresh</strong>, we work hand-in-hand with regional certified organic agriculturists who practice sustainable regenerative soil farming. Every tomato, leafy spinach bundle, and crunchy carrot is nourished with natural organic compost and pristine groundwater.
+          </p>
+          
+          <ul style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 30px;">
+            <li style="display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--text-main);">
+              <span style="color: var(--primary); font-size: 1.2rem;">✓</span> Zero synthetic fertilizers or toxic insect sprays
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--text-main);">
+              <span style="color: var(--primary); font-size: 1.2rem;">✓</span> Fresh morning harvest to retain peak vitamins & minerals
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--text-main);">
+              <span style="color: var(--primary); font-size: 1.2rem;">✓</span> Cleaned with natural ozonated water and hygienically packed
+            </li>
+          </ul>
+
+          <a href="about.html" class="btn btn-primary">Learn About Our Farm ➔</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Testimonials -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Happy Customers</span>
+        <h2 class="section-title">Loved by Healthy Families</h2>
+        <p class="section-desc">Here is what our loyal customers say about our produce and speedy WhatsApp ordering service.</p>
+      </div>
+
+      <div class="values-grid" style="margin-top: 0;">
+        <div class="value-card">
+          <div style="color: #ff9800; font-size: 1.3rem; margin-bottom: 12px;">⭐⭐⭐⭐⭐</div>
+          <p style="color: var(--text-muted); font-style: italic; margin-bottom: 18px;">
+            "The sweetness of the organic carrots and the freshness of the spinach is incomparable to supermarkets. Ordering over WhatsApp is super smooth!"
+          </p>
+          <h4 style="font-weight: 800; color: var(--text-main);">Pooja Sharma</h4>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">Verified Buyer • Pune</span>
+        </div>
+
+        <div class="value-card">
+          <div style="color: #ff9800; font-size: 1.3rem; margin-bottom: 12px;">⭐⭐⭐⭐⭐</div>
+          <p style="color: var(--text-muted); font-style: italic; margin-bottom: 18px;">
+            "Crispy cauliflower and unpolished potatoes that cook with authentic earthy aroma. Delivery arrived in 2 hours packed in neat cloth bags."
+          </p>
+          <h4 style="font-weight: 800; color: var(--text-main);">Rajesh Kulkarni</h4>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">Home Chef • Baner</span>
+        </div>
+
+        <div class="value-card">
+          <div style="color: #ff9800; font-size: 1.3rem; margin-bottom: 12px;">⭐⭐⭐⭐⭐</div>
+          <p style="color: var(--text-muted); font-style: italic; margin-bottom: 18px;">
+            "I love the transparency of Organic Fresh. The admin team is polite, and my kids actually eat their greens now because they taste so good."
+          </p>
+          <h4 style="font-weight: 800; color: var(--text-main);">Anita Deshmukh</h4>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">Nutritionist • Kothrud</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" style="color: white;">
+            <div class="logo-icon">🥬</div>
+            <div>Organic <span>Fresh</span></div>
+          </a>
+          <p class="footer-desc">
+            Bringing 100% natural, pesticide-free, nutrient-dense organic vegetables directly from farms to your family table every day.
+          </p>
+          <div style="display: flex; gap: 10px;">
+            <a href="https://wa.me/919876543210" target="_blank" class="btn btn-whatsapp btn-sm">💬 WhatsApp Us</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">All Vegetables</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Vegetable Types</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">Leafy Greens</a></li>
+            <li><a href="products.html">Daily Essentials</a></li>
+            <li><a href="products.html">Roots & Tubers</a></li>
+            <li><a href="products.html">Herbs & Chillies</a></li>
+            <li><a href="products.html">Seasonal Exotics</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Store Contact</h4>
+          <div class="footer-contact-item">
+            <span>📍</span>
+            <span>Plot 42, Green Valley Farm Road, Eco Farm Zone, Pune, MH 411001</span>
+          </div>
+          <div class="footer-contact-item">
+            <span>📞</span>
+            <span><a href="tel:+919876543210">+91 98765 43210</a></span>
+          </div>
+          <div class="footer-contact-item">
+            <span>✉️</span>
+            <span><a href="mailto:hello@organicfreshstore.com">hello@organicfreshstore.com</a></span>
+          </div>
+          <div class="footer-contact-item">
+            <span>⏰</span>
+            <span>7:00 AM - 9:00 PM (Daily)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 <strong>Organic Fresh Store</strong>. All rights reserved. 100% Organic Certified.</div>
+        <div><a href="admin.html" style="color: #6da27c;">🔐 Owner Admin Dashboard</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>
